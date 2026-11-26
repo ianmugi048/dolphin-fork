@@ -1,51 +1,82 @@
-# Dolphin
+# Dolphin-Ryoku
 
-Dolphin is KDE's file manager that lets you navigate and browse the contents of your hard drives, USB sticks, SD cards, and more. Creating, moving, or deleting files and folders is simple and fast. See more information [on Dolphin's homepage](https://apps.kde.org/dolphin/).
+**A colour-coded file browsing experience for KDE Dolphin.**
 
-![Screenshot](https://cdn.kde.org/screenshots/dolphin/dolphin.png)
+Dolphin-Ryoku is a customized fork of [KDE Dolphin](https://apps.kde.org/dolphin/), focused on making file identification faster and more visually intuitive through MIME-aware filename colouring.
 
-## User Documentation
+Instead of displaying every filename in the same foreground colour, Dolphin-Ryoku assigns distinct colours to file categories, making it easier to distinguish different types of content at a glance.
 
-See https://userbase.kde.org/Special:myLanguage/Dolphin.
+## Features
 
-## Contributing
+### MIME-aware filename colouring
 
-Like other projects in the KDE ecosystem, contributions are welcome from all. This repository is managed in [KDE Invent](https://invent.kde.org/system/dolphin), our GitLab instance.
+Files are identified using their MIME types and assigned category-specific colours.
 
-* Want to contribute code? See the [GitLab wiki page](https://community.kde.org/Infrastructure/GitLab) for a tutorial on how to send a merge request.
-* Reporting a bug? Please submit it on the [KDE Bugtracking System](https://bugs.kde.org/enter_bug.cgi?format=guided&product=dolphin). Please do not use the Issues
-tab to report bugs.
-* Is there a part of Dolphin that's not translated? See the [Getting Involved in Translation wiki page](https://community.kde.org/Get_Involved/translation) to see how
-you can help translate!
+The current colour system covers:
 
-If you get stuck or need help with anything at all, head over to the [KDE New Contributors room](https://go.kde.org/matrix/#/#kde-welcome:kde.org) on Matrix. For questions about Dolphin, please ask in the [KDE File Management room](https://go.kde.org/matrix/#/#kde-fm:kde.org). See [Matrix](https://community.kde.org/Matrix) for more details.
+| Category | Visual identity |
+|---|---|
+| Directories | Gold |
+| Scripts | Purple |
+| Executables | Red |
+| Archives | Orange |
+| Documents | Teal |
+| Images | Rose |
+| Configuration | Blue-grey |
+| Backups | Grey |
+| Audio | Green |
+| Video | Magenta |
+| Code | Blue |
+| Text | Sand |
+| Binary data | Lavender |
 
-## Development Philosophy
+### Selection-aware colours
 
-Dolphin is a file manager focusing on usability. When reading the term Usability people often assume that the focus is on newbies and only basic features are offered. This is not the case; Dolphin is quite full-featured, but the features are carefully chosen so as to not impede any of the users in the target user groups.
+Each category has two colour states:
 
-### Target User Groups
+- **Unselected:** A subdued colour that remains readable without overwhelming the interface.
+- **Selected:** A brighter variation of the same category colour, maintaining visual distinction during selection.
 
-Focusing on usability means that features are discoverable and efficient to use. The feature set is defined indirectly by the target user group of Dolphin:
+### Non-intrusive integration
 
-- **Lisa**: Lisa has been familiar with computers for 10 years. From her job, she has experience with Word, Excel and Outlook. At home she mainly uses the computer for browsing the web and writing e-mails. She requires a file manager for managing photos from the camera, documents she gets via e-mail, or PDFs she downloads with a browser. Lisa knows concepts like folders and a file hierarchy, but she is not familiar with the file hierarchy of Linux.
+Dolphin-Ryoku focuses on filename text rather than redesigning Dolphin's interface.
 
-- **Simon**: Simon has been a developer at a software company for 8 years. At home he uses a file manager to maintain his large collection of photos and music. Additionally he owns a small homepage and needs to transfer updated files on the FTP server. Moving and copying files are regular tasks in Simon's workflow.
+The customization is designed to preserve the existing file manager experience, including icons, thumbnails, layouts, selection backgrounds and normal file-management behaviour.
 
-Not part of the target user group of Dolphin are Fred and Jeff:
+Unsupported file types fall back to the existing foreground-colour behaviour.
 
-- **Fred**: Fred is 75 years old and is able to write e-mails and browsing the web. He is not familiar with file hierarchies and stores all his documents on the desktop.
+## Project direction
 
-- **Jeff**: Jeff is Linux-freak since the age of 16 a few years ago. He is a developer and in his spare time he acts as administrator for a small company. Jeff has two monitors to keep the overview about his huge number of opened applications.
+Dolphin-Ryoku aims to make file browsing more informative without introducing unnecessary interface complexity.
 
-This does not mean that Fred or Jeff cannot work with Dolphin. But there might be features and concepts of Dolphin that overburden Fred. Also Jeff might miss some features which are a must-have for his daily work. This is acceptable; there are other tools that cater specifically to their needs.
+The project prioritizes:
 
-### Non-Intrusive Features
+- Clear visual differentiation between file categories.
+- Consistent colour behaviour across views.
+- Minimal interference with existing Dolphin functionality.
+- A lightweight implementation integrated into Dolphin's existing rendering pipeline.
 
-Before a feature is added in Dolphin, check whether the feature is mandatory for the target user group. If this is not the case, then this does not mean that the feature cannot be added; first it must be clarified whether the feature might be non-intrusive, so that it adds value for users outside the primary target user group of Dolphin. The term "non-intrusive" is mainly related to the user interface. A feature that adds a lot of clutter to the main menu, context menus or toolbar might harm the target user group. In this case the feature should not be added.
+The current colour mapping is defined in the source code rather than exposed through a settings interface.
 
-A good example of a feature that is non-intrusive is the embedded terminal in Dolphin. It only requires one entry inside a sub-menu, but adds great value for Jeff, who is not part of the target user group.
+## Building and packaging
 
-### Options
+This repository contains the modified Dolphin source.
 
-Options are mandatory as the "average Joe" user does not exist. Still it is not the goal of Dolphin to offer options for all kind of things. Again the focus is on the possible needs of the target user group. Each additional option makes it harder finding other options, so the same rules for features are applied to options too.
+For Arch Linux packaging and build instructions, see:
+
+**[Dolphin-Ryoku Arch Packaging](https://github.com/ianmugi048/dolphin-packaging)**
+
+## Upstream
+
+Dolphin-Ryoku is based on [KDE Dolphin](https://apps.kde.org/dolphin/), developed as part of the KDE community.
+
+The original project and its development history can be found at:
+
+- [KDE Dolphin](https://invent.kde.org/system/dolphin)
+- [Dolphin on KDE Applications](https://apps.kde.org/dolphin/)
+
+Dolphin-Ryoku maintains its own modifications and development direction while building upon the existing Dolphin codebase.
+
+## License
+
+Dolphin-Ryoku retains the licensing terms of the upstream Dolphin components. Refer to the individual source-file headers and the `LICENSES/` directory for licensing information.

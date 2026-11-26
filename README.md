@@ -5,10 +5,13 @@
 <img width="1364" height="768" alt="image" src="https://github.com/user-attachments/assets/0f0b6982-fd83-463e-b6ce-215631a28598" />
 
 
-I know someone might wonder, "Why go through the trouble of doing all this?" I'll have you know that at the time of the making, I have a 1366x768 crap TN panel, and the default colours were increasingly difficult to see.
+I know someone might wonder, "Why go through the trouble of doing all this?" I'll have you know that at the time of the making, I have a 1366x768 crap TN panel, and the default colours were increasingly difficult to see. Also, I did it just because I can, the power of FOSS!
+
+
 Dolphin-Ryoku is a customized fork of [KDE Dolphin](https://apps.kde.org/dolphin/), focused on making file identification faster and more visually intuitive through MIME-aware filename colouring.
 
 Instead of displaying every filename in the same foreground colour, Dolphin-Ryoku assigns distinct colours to file categories, making it easier to distinguish different types of content at a glance.
+
 ## Installation
 
 ### Arch Linux and Arch-based distributions

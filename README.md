@@ -56,7 +56,7 @@ dolphin
 
 [ianmugi048/dolphin-packaging](https://github.com/ianmugi048/dolphin-packaging)
 
-
+I see no reason why building from source shouldn't work for other distros
 
 ## Features
 
